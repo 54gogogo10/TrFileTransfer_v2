@@ -1655,7 +1655,11 @@ pub async fn serve_udt_on(
     let mut buf = vec![0u8; pw::UDT_DGRAM_MAX + 64];
 
     loop {
-        while finished.try_join_next().is_some() {}
+        while let Some(res) = finished.try_join_next() {
+            if let Err(e) = res {
+                eprintln!("[UDT 连接任务异常] {e}");
+            }
+        }
         tokio::task::yield_now().await;
         let (mut n, mut src) = tokio::select! {
             r = socket.recv_from(&mut buf) => match r {

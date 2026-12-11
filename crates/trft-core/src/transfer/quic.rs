@@ -344,7 +344,11 @@ pub async fn serve_quic_on(
                     return Err(proto("QUIC endpoint 已关闭"));
                 };
                 // 收割已完成任务（轮 5：完成条目驻留 ~190B/连接，随 accept 周期回收）。
-                while set.try_join_next().is_some() {}
+                while let Some(res) = set.try_join_next() {
+                    if let Err(e) = res {
+                        eprintln!("[QUIC 连接任务异常] {e}");
+                    }
+                }
                 let o = opts.clone();
                 let c = served.clone();
                 set.spawn(async move {

@@ -96,6 +96,7 @@
 | **M4'** ✅ | Tauri 2 桌面 GUI（托盘/主题三态/双语/拖放/进度卡片/共享二维码/校验/设置/检查更新/开机自启）+ **进度事件**（`trft-core::progress`，100ms 节流在 core，规格 §3.1；UDP 收发/0x00/0x01/0x02/0x03/0x04 全链路接线）+ scrub 校验引擎抽取（GUI/CLI 共用）+ WebView2 检测引导 | **128 项测试全绿（0 告警）**；进度判别测试（暂停时钟单测 + TCP/UDP e2e）+ GUI 实机启动/WebView2 冒烟 |
 | **M5'** ✅ | 接收链路补齐（设备层下沉 core + `ConfirmReceive` + `PerDeviceFolder` + `AutoArchive`）+ 统计与历史（`trft-core::stats` + GUI 历史页签）+ 监控模式（`trft-core::monitor`，口径见 §7.10） | **156 项测试全绿（0 告警）**；确认三态/fail-closed/分目录落点/归档叠加/0x04 缓存键一致性/UDP 目录解析/监控未就绪不发出等判别测试 + CLI 实机收发（stats 记账验证）+ GUI 实机启动/WebView2 冒烟 |
 | **M6'** ✅ | 独立审查轮 ×8（代码/安全交替，M2' 纪律：发现当场修 + 全量回归 + 判别纪律）+ **QUIC 0x0D 证书指纹通道绑定加固**（§7.11，双向确认） | **165 项测试全绿（0 告警）**；8 轮约 70 项发现闭环（1×P0 实测复现：0x03 偏移权威）+ 偏离登记；双臂中继/盲接受假服务端/缓存投毒/偏移放大/UDP kill-switch 五个关键判别均实证「去修复必红」；CLI/GUI 实机冒烟；REVIEW-LOG M6' 记录 |
+| **当前基线** | 第 10 轮评审核验（2026-12-10，基线提交 b65bbe2 + N-1 JoinError 日志修复） | **363 项测试全绿（0 失败）；clippy 0 error（仅风格项 warning）**；详见 [CODE-REVIEW-2026-12-10.md](CODE-REVIEW-2026-12-10.md) |
 
 ## 7. 已知风险与偏离声明
 

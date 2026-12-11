@@ -1476,7 +1476,11 @@ pub async fn serve_rudp_on(
     let mut buf = vec![0u8; pw::RUDP_DATAGRAM_MAX + 64];
     loop {
         // 收割已结束的连接监督任务（摘表已在任务内完成）。
-        while finished.try_join_next().is_some() {}
+        while let Some(res) = finished.try_join_next() {
+            if let Err(e) = res {
+                eprintln!("[RUDP 连接任务异常] {e}");
+            }
+        }
         // 协作让出（传输饥饿防线）：recv_from 在有积压时同步返回 Ready，
         // 循环不 await 会让 current-thread runtime 上的泵/驱动/写端全部饿死。
         tokio::task::yield_now().await;

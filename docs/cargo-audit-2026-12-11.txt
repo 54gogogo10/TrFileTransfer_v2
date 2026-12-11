@@ -1,0 +1,12 @@
+    Fetching advisory database from `https://github.com/RustSec/advisory-db.git`
+error: couldn't fetch advisory database: git operation failed: Failed to consume the pack sent by the remote
+Caused by:
+  -> Failed to consume the pack sent by the remote
+  -> Failed to write the received pack
+  -> An IO operation failed while streaming an entry
+  -> error decoding response body
+  -> operation timed out
+
+
+
+Command exited with code 1
